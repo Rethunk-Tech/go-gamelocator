@@ -29,14 +29,3 @@ func TestInstallFromAConfigWhoseExeIsAFlatMarkerOrANestedMarkerInOtherCase(t *te
 		t.Fatalf("nested marker, other case: %q", got)
 	}
 }
-
-// writeAt writes body at path, creating its folders.
-func writeAt(t *testing.T, path string, body []byte) {
-	t.Helper()
-	if err := os.MkdirAll(filepath.Dir(path), 0o750); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile(path, body, 0o600); err != nil {
-		t.Fatal(err)
-	}
-}
