@@ -281,17 +281,6 @@ func TestLocateAllEmptyHomeIsTheUsersHome(t *testing.T) {
 	}
 }
 
-func FuzzTextVDF(f *testing.F) {
-	f.Add([]byte("// \"\n" + strings.Repeat(`"a"{`, 40)))
-	f.Add([]byte(`"k" { "v" "1" }`))
-	f.Add([]byte("\"k\" { }\n// last line, no line ending"))
-	f.Fuzz(func(t *testing.T, b []byte) {
-		if m, err := parseTextVDF(b); err == nil && m == nil {
-			t.Fatal("nil map")
-		}
-	})
-}
-
 func TestQuotedTokensDoesNotEndAtAnEscapedQuote(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "libraryfolders.vdf")
 	writeAt(t, path, []byte(`"a\"b" "c"`))

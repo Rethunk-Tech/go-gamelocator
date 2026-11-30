@@ -110,6 +110,7 @@ func FuzzParseTextVDF(f *testing.F) {
 `))
 	f.Add([]byte("// \"\n" + strings.Repeat(`"a"{`, 40)))
 	f.Add([]byte("\"k\" { }\n// last line, no line ending"))
+	f.Add([]byte(`"k" { "v" "1" }`))
 	f.Add(seedLocalConfigFile)
 	f.Add(seedLibraryFolders)
 	f.Add(seedAppManifest)
