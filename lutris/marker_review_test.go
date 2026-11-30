@@ -6,19 +6,6 @@ import (
 	"testing"
 )
 
-// A game whose marker sits below the install root ("Game/Bin/TS4_x64.exe") is launched by a Lutris config whose exe is
-// that marker file; the install is the root two folders above it, not the folder holding the executable.
-func TestInstallFromAConfigWhoseExeIsANestedMarker(t *testing.T) {
-	root := t.TempDir()
-	exe := filepath.Join(root, "Game", "Bin", "TS4_x64.exe")
-	writeAt(t, exe, nil)
-	g := Game{Slug: "the-sims-4", Keyword: "sims", Marker: "Game/Bin/TS4_x64.exe"}
-	got := newMatcher(g).installFromYAML("game_slug: the-sims-4\ngame:\n  exe: " + exe + "\n")
-	if got != root {
-		t.Fatalf("install = %q; want %q", got, root)
-	}
-}
-
 func TestInstallFromAConfigWhoseExeIsAFlatMarkerOrANestedMarkerInOtherCase(t *testing.T) {
 	root := t.TempDir()
 	if err := os.WriteFile(filepath.Join(root, "Stardew Valley.dll"), nil, 0o600); err != nil {
