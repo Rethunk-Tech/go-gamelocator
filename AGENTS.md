@@ -6,8 +6,7 @@ process helper: callers describe a game with a marker file and ids, and map the 
 
 ## Gate
 
-`gate` is the command. Each override in `.gate.toml` is there because a runner
-cannot resolve that check from PATH. The `windows-latest` test job is the only place
+`gate` is the command. The `windows-latest` test job is the only place
 Windows-only behaviour runs; the Windows-only tests are the registry readers (`steam` Steam keys, `gog` Galaxy keys, `ea.RegistryDir`,
 `xbox.PackageRoot`, `internal/winreg`), which write a layout under `HKCU\Software\go-gamelocator-test` and delete it
 afterwards (HKLM is never written), plus the Windows branches of the path tests. The fuzz targets run for 20 seconds each in the Linux test job.
