@@ -15,7 +15,7 @@ require (
 	github.com/Rethunk-Tech/go-httpkit v0.3.2
 	github.com/Rethunk-Tech/go-safefs v0.10.0
 	github.com/Rethunk-Tech/vdf/v2 v2.1.1
-	golang.org/x/sys v0.50.0
+	golang.org/x/sys v0.51.0
 )
 
 require (
