@@ -6,6 +6,8 @@ Notable changes to `go-gamelocator`. The format follows
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-15
+
 ### Changed
 
 - Dependencies updated: vdf 2.1.2, go-desktopenv 0.9.4, go-httpkit 0.3.3, go-safefs 0.10.1.
