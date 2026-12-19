@@ -14,7 +14,7 @@ func TestSetLaunchOptionsKeepsTheFilesModeUnderAUmask(t *testing.T) {
 	s, dir := signedIn(t)
 	path := filepath.Join(dir, "localconfig.vdf")
 	writeAt(t, path, []byte(localConfig))
-	if err := os.Chmod(path, 0o666); err != nil { //nolint:gosec // G302: the mode Steam left is what the test keeps
+	if err := os.Chmod(path, 0o666); err != nil {
 		t.Fatal(err)
 	}
 	old := syscall.Umask(0o077)
