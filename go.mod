@@ -12,7 +12,7 @@ tool (
 
 require (
 	github.com/Rethunk-Tech/go-desktopenv v0.9.4
-	github.com/Rethunk-Tech/go-httpkit v0.3.3
+	github.com/Rethunk-Tech/go-httpkit v0.3.4
 	github.com/Rethunk-Tech/go-safefs v0.10.1
 	github.com/Rethunk-Tech/vdf/v2 v2.1.2
 	golang.org/x/sys v0.51.0
