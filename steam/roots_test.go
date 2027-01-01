@@ -91,7 +91,8 @@ func TestABareLibraryFolderIsSearchedAndNeverShadowsSteam(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(steamRoot, "steamapps", "libraryfolders.vdf"), []byte(`"libraryfolders" {}`), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if s, _ := Locate(home, lib); s.Root != steamRoot {
+	// Passed as a root too: Windows does not search ~/.local/share/Steam.
+	if s, _ := Locate(home, lib, steamRoot); s.Root != steamRoot {
 		t.Fatalf("locate = %#v", s)
 	}
 }
