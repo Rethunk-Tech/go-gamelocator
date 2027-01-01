@@ -74,17 +74,26 @@ func Roots(home string, extra ...string) []string {
 }
 
 // LocateAll returns every usable Steam, native first (the user's own folders before the usual ones), then Flatpak.
+// A library on another drive (libraryfolder.vdf at its top, no libraryfolders.vdf) comes after every Steam, so Locate
+// never picks it over one.
 func LocateAll(home string, extra ...string) []Steam {
-	var out []Steam
+	var out, bare []Steam
 	for _, root := range Roots(home, extra...) {
-		if safefs.IsDir(filepath.Join(root, "steamapps")) {
-			out = append(out, Steam{Root: root, Kind: KindNative})
+		apps := filepath.Join(root, "steamapps")
+		if !safefs.IsDir(apps) {
+			continue
+		}
+		st := Steam{Root: root, Kind: KindNative}
+		if safefs.IsFile(filepath.Join(root, "libraryfolder.vdf")) && !safefs.IsFile(filepath.Join(apps, "libraryfolders.vdf")) {
+			bare = append(bare, st)
+		} else {
+			out = append(out, st)
 		}
 	}
 	if fp := FlatpakRoot(home); safefs.IsDir(filepath.Join(fp, "steamapps")) {
 		out = append(out, Steam{Root: fp, Kind: KindFlatpak})
 	}
-	return out
+	return append(out, bare...)
 }
 
 // Locate finds Steam for the given home directory. Native Steam wins when both exist.
@@ -166,10 +175,14 @@ func GrantFilesystem(dataDir string) error {
 	return err
 }
 
-// Libraries returns the library folder paths listed in libraryfolders.vdf.
+// Libraries returns the library folder paths listed in libraryfolders.vdf, or the root itself when it has none, as a
+// library on another drive does.
 func (s Steam) Libraries() ([]string, error) {
 	path := filepath.Join(s.Root, "steamapps", "libraryfolders.vdf")
 	m, err := parseVDF(path)
+	if errors.Is(err, os.ErrNotExist) && safefs.IsDir(filepath.Dir(path)) {
+		return []string{s.Root}, nil
+	}
 	if err != nil {
 		return nil, err
 	}

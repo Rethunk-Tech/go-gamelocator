@@ -6,6 +6,10 @@ Notable changes to `go-gamelocator`. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- An added Steam library folder with no `libraryfolders.vdf` is searched for games.
+
 ## [0.4.4] - 2026-12-15
 
 ### Changed

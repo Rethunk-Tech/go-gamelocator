@@ -69,3 +69,29 @@ func TestExtraRootsFeedProtonBuildsAndTheirLibraries(t *testing.T) {
 		t.Fatal("found a build with no Steam")
 	}
 }
+
+func TestABareLibraryFolderIsSearchedAndNeverShadowsSteam(t *testing.T) {
+	home, lib := t.TempDir(), t.TempDir()
+	game := filepath.Join(lib, "steamapps", "common", "Game")
+	if err := os.MkdirAll(game, 0o750); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(lib, "libraryfolder.vdf"), []byte(`"libraryfolder" {}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	acf := `"AppState" { "installdir" "Game" }`
+	if err := os.WriteFile(filepath.Join(lib, "steamapps", "appmanifest_1.acf"), []byte(acf), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if dir, err := (Steam{Root: lib}).InstallDir("1"); err != nil || dir != game {
+		t.Fatalf("dir = %q, %v", dir, err)
+	}
+	steamRoot := filepath.Join(home, ".local", "share", "Steam")
+	mkSteam(t, steamRoot)
+	if err := os.WriteFile(filepath.Join(steamRoot, "steamapps", "libraryfolders.vdf"), []byte(`"libraryfolders" {}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if s, _ := Locate(home, lib); s.Root != steamRoot {
+		t.Fatalf("locate = %#v", s)
+	}
+}
